@@ -95,6 +95,7 @@ def lambda_handler(event, context):
     cmd = [
         '/opt/kosli', 'snapshot', 'paths', env_name,
         f'--paths-file=./{PATHS_FILE_NAME}',
+        '--generic',
     ]
     logger.info("running: %s (cwd=%s)", ' '.join(cmd), WORKDIR)
     result = subprocess.run(
